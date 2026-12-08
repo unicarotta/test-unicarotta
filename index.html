@@ -164,6 +164,22 @@ footer p{margin:0 0 6px}
 (function(){
 var WA_NUMBER = "393294109159";
 
+/* Provenienza: test.unicarotta.it/?da=instagram (o utm_source). Finisce solo nel messaggio WhatsApp. */
+var SOURCES = ["instagram","tiktok","facebook","google","sito","clienti","vetrina","ads"];
+var SOURCE = (function(){
+  var raw = "";
+  try {
+    var q = new URLSearchParams(window.location.search);
+    raw = (q.get("da") || q.get("utm_source") || "").trim().toLowerCase();
+  } catch(e) {}
+  var val = raw ? (SOURCES.indexOf(raw) > -1 ? raw : "altro") : "";
+  try {
+    if (val) sessionStorage.setItem("ur_da", val);
+    else val = sessionStorage.getItem("ur_da") || "";
+  } catch(e) {}
+  return val || "diretto";
+})();
+
 var P = [
   {k:"allen", n:"Allenamento", a:-90},
   {k:"mov", n:"Movimento", a:-18},
@@ -531,7 +547,8 @@ function result(){
     "Punto di partenza: " + HIST[hist].wa + ".",
     "Ostacolo che sento: " + blockerText + ".",
     "Risultato: " + topObj.n + (others.length ? " (stesso peso: " + others.join(", ") + ")" : "") + ".",
-    "Vorrei prenotare la consulenza gratuita di 30 minuti."
+    "Vorrei prenotare la consulenza gratuita di 30 minuti.",
+    "(arrivo da: " + SOURCE + ")"
   ];
   $('wa').href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msgLines.join("\n"));
   $('prog').style.width = '100%';
