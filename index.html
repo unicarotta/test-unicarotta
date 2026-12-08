@@ -53,6 +53,12 @@ main{padding:clamp(24px,5vw,56px) 0 48px}
 .namebox label{display:block;font-weight:600;margin:18px 0 8px}
 .namebox input{width:100%;height:54px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:17px 'Plus Jakarta Sans',sans-serif}
 .namebox .btn{margin-top:18px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:9999px;background:var(--card);color:var(--head);font:500 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:rgba(198,40,40,.5)}
+.chip.sel{border-color:var(--gold);background:rgba(198,40,40,.15)}
+.chip:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.label-opt{font-weight:400;color:var(--mute);font-size:14px}
 .warn{color:var(--hot);font-size:14px;margin:10px 0 0;min-height:20px}
 
 .res h2{font-size:clamp(30px,6vw,44px);margin:4px 0 14px}
@@ -120,6 +126,8 @@ footer p{margin:0 0 6px}
   <p class="lead" style="margin-bottom:0">Serve solo per personalizzare il risultato e il messaggio WhatsApp, se vorrai scrivermi. Puoi anche lasciarlo vuoto.</p>
   <label for="nome">Il tuo nome</label>
   <input id="nome" autocomplete="given-name" maxlength="40" placeholder="Es. Laura">
+  <label id="foundLbl">Dove hai trovato questo test? <span class="label-opt">(facoltativo)</span></label>
+  <div class="chips" id="found" role="group" aria-labelledby="foundLbl"></div>
   <p class="warn" id="warn" role="alert" aria-live="polite"></p>
   <button type="button" class="btn" id="toRes">Vedi il risultato</button>
 </section>
@@ -409,6 +417,22 @@ $('back').addEventListener('click', function(){
   if(i > 0){ i--; renderQ(); } else { show('s-intro'); }
 });
 
+var FOUND_OPTS = ["Instagram","TikTok","Google","Me l'ha mandato qualcuno","Passavo davanti allo studio","Altro"];
+var found = "";
+function renderFound(){
+  $('found').innerHTML = FOUND_OPTS.map(function(o, j){
+    var sel = o === found;
+    return '<button type="button" class="chip' + (sel ? ' sel' : '') + '" data-j="' + j + '" aria-pressed="' + sel + '">' + o + '</button>';
+  }).join('');
+}
+renderFound();
+$('found').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if(!b) return;
+  var o = FOUND_OPTS[+b.getAttribute('data-j')];
+  found = (found === o) ? "" : o;
+  renderFound();
+});
+
 $('backName').addEventListener('click', function(){
   i = Q.length - 1;
   renderQ();
@@ -416,7 +440,7 @@ $('backName').addEventListener('click', function(){
 });
 
 $('start').addEventListener('click', function(){
-  i = 0; ans = []; locked = false;
+  i = 0; ans = []; locked = false; found = ""; renderFound();
   $('warn').textContent = '';
   renderQ();
   show('s-q');
@@ -426,7 +450,7 @@ $('nome').addEventListener('keydown', function(e){ if(e.key === 'Enter') result(
 $('toRes').addEventListener('click', result);
 
 $('redo').addEventListener('click', function(){
-  i = 0; ans = []; locked = false;
+  i = 0; ans = []; locked = false; found = ""; renderFound();
   $('rows').innerHTML = '';
   $('tieNote').style.display = 'none';
   $('warn').textContent = '';
@@ -547,9 +571,10 @@ function result(){
     "Punto di partenza: " + HIST[hist].wa + ".",
     "Ostacolo che sento: " + blockerText + ".",
     "Risultato: " + topObj.n + (others.length ? " (stesso peso: " + others.join(", ") + ")" : "") + ".",
-    "Vorrei prenotare la consulenza gratuita di 30 minuti.",
-    "(arrivo da: " + SOURCE + ")"
+    "Vorrei prenotare la consulenza gratuita di 30 minuti."
   ];
+  if (found) msgLines.push("Ho trovato il test: " + found + ".");
+  if (SOURCE !== "diretto") msgLines.push("(link: " + SOURCE + ")");
   $('wa').href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msgLines.join("\n"));
   $('prog').style.width = '100%';
   show('s-res');
