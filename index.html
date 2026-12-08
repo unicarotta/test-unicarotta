@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosa ti blocca nel raggiungere i tuoi obiettivi? · UnicaRotta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--ink:#d4d4d8;--head:#fff;--mute:#a1a1aa;--gold:#C62828;--hot:#E53935;--line:rgba(255,255,255,.1);--card:#121215}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:700;letter-spacing:-.025em;color:var(--head);line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:680px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Outfit,sans-serif;font-size:22px;color:var(--head)}
+.logo span{font-weight:500}.logo b{font-weight:800}
+.where{font-size:14px;color:var(--mute)}
+
+main{padding:clamp(24px,5vw,56px) 0 48px}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fig{max-width:400px;margin:0 auto 20px}.fig svg{width:100%;height:auto;display:block}
+.needle{transform-origin:200px 160px;transition:transform 1.4s cubic-bezier(.3,1.4,.5,1)}
+.pt text{font:500 14px 'Plus Jakarta Sans',sans-serif;fill:var(--mute)}
+.pt.hit text{fill:var(--hot);font-weight:600}
+.pt circle{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.pt.hit circle{fill:var(--gold);stroke:var(--gold)}
+.kicker{color:var(--hot);font-weight:600;font-size:15px;margin:0 0 8px}
+.intro h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+.lead{color:var(--mute);margin:14px 0 14px;max-width:60ch}
+.sublead{color:var(--ink);margin:0 0 24px;max-width:60ch;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:9999px;background:var(--gold);color:#fff;font:600 17px 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,.back:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.btn:hover{background:var(--hot)}
+.btn.wa{background:#25D366;color:#09090b;width:100%}.btn.wa:hover{background:#2ee876}
+.small{font-size:14px;color:var(--mute)}
+
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.count{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:22px}
+.back{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;padding:6px 0;min-height:32px}
+.q h2{font-size:clamp(26px,5vw,34px);margin-bottom:22px}
+.opts{display:grid;gap:12px}
+.opt{display:block;width:100%;text-align:left;min-height:56px;padding:14px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--head);font:500 17px/1.35 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:rgba(198,40,40,.5);background:rgba(198,40,40,.08)}
+.opt.sel{border-color:var(--gold);background:rgba(198,40,40,.15)}
+
+.namebox .back{margin-bottom:14px}
+.namebox label{display:block;font-weight:600;margin:18px 0 8px}
+.namebox input{width:100%;height:54px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:17px 'Plus Jakarta Sans',sans-serif}
+.namebox .btn{margin-top:18px;width:100%}
+.warn{color:var(--hot);font-size:14px;margin:10px 0 0;min-height:20px}
+
+.res h2{font-size:clamp(30px,6vw,44px);margin:4px 0 14px}
+.res h3{font-size:21px;margin:30px 0 12px}
+.rd-lead{font-size:19px;color:var(--head);font-weight:500;margin:0 0 12px}
+.mirror{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mirror li{position:relative;padding:14px 16px 14px 44px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--head)}
+.mirror li::before{content:"";position:absolute;left:18px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.tie-note{font-size:15px;color:var(--ink);background:var(--card);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0 0}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7em;align-items:center;gap:10px;font-size:15px}
+.row .t{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.row .t i{display:block;width:0;height:100%;background:var(--mute);border-radius:5px;transition:width 1s .15s}
+.row.top .t i{background:var(--gold)}
+.row.mid .t i{background:#d97706}
+.row.top{font-weight:600;color:var(--head)}
+.badge{text-align:right;font-size:13px;font-weight:600;color:var(--mute)}
+.row.top .badge{color:var(--hot)}
+.row.mid .badge{color:#fbbf24}
+
+.bridge{background:rgba(198,40,40,.1);border:1px solid rgba(198,40,40,.4);border-radius:16px;padding:22px;margin-top:30px}
+.bridge h3{margin:0 0 10px;font-size:21px}
+.bridge p{margin:0 0 12px}.bridge p:last-child{margin:0}
+
+.cta{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.cta p{margin:0 0 14px}
+.cta .btn.wa{margin-top:6px}
+.redo{display:block;margin:18px auto 0;background:none;border:0;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
+
+footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px;color:var(--mute)}
+footer p{margin:0 0 6px}
+
+@media (max-width:480px){
+  .row{grid-template-columns:7.2em minmax(0,1fr) 6.2em;gap:8px;font-size:14px}
+  .badge{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><div class="logo"><span>Unica</span><b>Rotta</b></div><div class="where">Studio 1 a 1 · Asti</div></div></header>
+
+<main><div class="wrap">
+
+<section class="screen intro on" id="s-intro">
+  <div class="fig"><svg id="compass" viewBox="0 0 400 320" role="img" aria-label="Bussola con i cinque pilastri: allenamento, movimento, alimentazione, recupero, testa"></svg></div>
+  <p class="kicker">Test di 2 minuti</p>
+  <h1>Cosa ti blocca<br>nel raggiungere<br>i tuoi obiettivi?</h1>
+  <p class="lead">Quando i risultati non arrivano, raramente c'è una causa sola. Allenamento, movimento, alimentazione, recupero e testa si influenzano a vicenda.</p>
+  <p class="sublead">Rispondi a 9 domande. Scopri quale di questi cinque punti ti sta frenando di più e come ci lavoriamo insieme.</p>
+  <button type="button" class="btn" id="start">Scopri cosa ti blocca</button>
+  <p class="small" style="margin-top:14px">9 domande · Nessuna registrazione · Risultato immediato</p>
+</section>
+
+<section class="screen q" id="s-q">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="count"><button type="button" class="back" id="back">← Indietro</button><span id="qn"></span></div>
+  <h2 id="qt"></h2>
+  <div class="opts" id="qo"></div>
+</section>
+
+<section class="screen namebox" id="s-name">
+  <button type="button" class="back" id="backName">← Indietro</button>
+  <h2 style="font-size:clamp(26px,5vw,34px)">Ultimo passo: come ti chiami?</h2>
+  <p class="lead" style="margin-bottom:0">Serve solo per personalizzare il risultato e il messaggio WhatsApp, se vorrai scrivermi. Puoi anche lasciarlo vuoto.</p>
+  <label for="nome">Il tuo nome</label>
+  <input id="nome" autocomplete="given-name" maxlength="40" placeholder="Es. Laura">
+  <p class="warn" id="warn" role="alert" aria-live="polite"></p>
+  <button type="button" class="btn" id="toRes">Vedi il risultato</button>
+</section>
+
+<section class="screen res" id="s-res">
+  <div class="fig"><svg id="compass2" viewBox="0 0 400 320" role="img" aria-label="Bussola: l'ago indica il punto che ti frena di più"></svg></div>
+  <p class="kicker" id="rk"></p>
+  <h2 id="rt"></h2>
+  <p class="rd-lead" id="rdLead"></p>
+  <p id="rHist"></p>
+
+  <h3>Ti riconosci?</h3>
+  <ul class="mirror" id="mirror"></ul>
+
+  <h3>I tuoi 5 pilastri</h3>
+  <div class="rows" id="rows"></div>
+  <p class="tie-note" id="tieNote" style="display:none"></p>
+
+  <div class="bridge" id="bridge"></div>
+
+  <div class="cta">
+    <h3 style="margin-top:0">Parliamone</h3>
+    <p>Nove domande bastano per trovare il punto. Per capire come scioglierlo serve parlarne.</p>
+    <p>Scrivimi su WhatsApp: fissiamo la consulenza gratuita di 30 minuti e partiamo dalla tua situazione.</p>
+    <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.6-.3z"/></svg>
+      SCRIVIMI SU WHATSAPP
+    </a>
+    <p class="small" style="margin-top:12px">Si apre WhatsApp con il tuo riepilogo già scritto. Decidi tu se e quando inviarlo.</p>
+    <button type="button" class="redo" id="redo">Rifai il test</button>
+  </div>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">
+  <p><b style="color:var(--head)">Studio UnicaRotta</b> · C.so Alfieri 98, Asti · <a href="https://unicarotta.it" style="color:var(--hot)">UnicaRotta.it</a></p>
+  <p>Questo test è uno strumento orientativo di autovalutazione, non validato clinicamente. Non costituisce una diagnosi né sostituisce una valutazione medica, psicologica o nutrizionale professionale.</p>
+</div></footer>
+
+<script>
+(function(){
+var WA_NUMBER = "393294109159";
+
+var P = [
+  {k:"allen", n:"Allenamento", a:-90},
+  {k:"mov", n:"Movimento", a:-18},
+  {k:"alim", n:"Alimentazione", a:54},
+  {k:"rec", n:"Recupero", a:126},
+  {k:"testa", n:"Testa", a:198}
+];
+
+/* Se più aree hanno lo stesso punteggio vince l'ostacolo scelto all'ultima domanda,
+   altrimenti quest'ordine. */
+var TIE_BREAK_ORDER = ["testa","rec","alim","allen","mov"];
+
+var Q = [
+  {id:"goal", t:"Qual è l'obiettivo che vorresti raggiungere?", meta:"goal", o:[
+    ["Mettere su muscolo e tono","muscoli"],
+    ["Perdere grasso e sgonfiarmi","grasso"],
+    ["Ricomporre il corpo: meno grasso, più muscolo","entrambi"],
+    ["Stare bene e avere meno dolori (schiena, articolazioni)","salute"],
+    ["Ritrovare fiducia in me e nel mio corpo","fiducia"]
+  ]},
+  {id:"history", t:"Quanto tempo è passato dall'ultima volta che hai provato a cambiare sul serio?", meta:"history", o:[
+    ["Non mi alleno da più di un anno (o non ho mai iniziato sul serio)","fermo"],
+    ["L'ultimo tentativo risale a 6-12 mesi fa","pausa"],
+    ["Ci sto provando in questi mesi, ma senza risultati","prova"],
+    ["Mi alleno con continuità, ma i progressi si sono fermati","stallo"]
+  ]},
+  {id:"allen", t:"Com'è la tua situazione con l'allenamento oggi?", o:[
+    ["Al momento non mi alleno",{allen:3}],
+    ["Mi alleno quando capita, senza un programma preciso",{allen:3}],
+    ["Ho una scheda, ma faccio sempre le stesse cose da mesi",{allen:2}],
+    ["Ho un piano progressivo e segno i carichi ogni volta",{}]
+  ]},
+  {id:"mov", t:"Fuori dall'allenamento, com'è la tua giornata?", o:[
+    ["Passo quasi tutta la giornata sulla sedia e prendo l'auto anche per 500 metri",{mov:3}],
+    ["Qualche camminata, più che altro nel weekend",{mov:2}],
+    ["Cammino ogni giorno almeno mezz'ora",{}],
+    ["Lavoro in piedi o faccio un lavoro fisico",{}]
+  ]},
+  {id:"alim", t:"Come va a tavola in una settimana tipo?", o:[
+    ["Salto pasti o mangio di corsa, poi la sera recupero tutto",{alim:3}],
+    ["Mangio abbastanza sano, ma vado a occhio senza criterio",{alim:2}],
+    ["Alterno settimane perfette a crolli improvvisi",{alim:2,testa:1}],
+    ["Ho orari regolari e abitudini costanti nei pasti",{}]
+  ]},
+  {id:"rec_sleep", t:"Come ti svegli al mattino?", o:[
+    ["Dormo meno di 6 ore e parto già in riserva",{rec:3}],
+    ["Dormo 6-7 ore, ma mi sveglio senza energia",{rec:2}],
+    ["Dormo bene e mi sveglio con energia",{}]
+  ]},
+  {id:"rec_stress", t:"Quanta pressione hai addosso durante il giorno?", o:[
+    ["Giornate piene, stress sempre alto e poco stacco",{rec:3}],
+    ["Picchi di stress, ma in qualche modo reggo",{rec:1}],
+    ["Ritmi abbastanza gestibili",{}]
+  ]},
+  {id:"testa", t:"Negli ultimi due anni, come hai gestito la costanza?", o:[
+    ["Rimando sempre: non riesco a iniziare sul serio",{testa:3}],
+    ["Ho perso il conto delle volte in cui ho ricominciato da zero",{testa:3}],
+    ["Ho provato due o tre volte, poi ho mollato",{testa:2}],
+    ["Vado avanti con costanza senza mollare",{}]
+  ]},
+  {id:"blocker", t:"Quando pensi ai tuoi obiettivi, qual è l'ostacolo principale che senti oggi?", meta:"blocker", o:[
+    ["Non so come impostare l'allenamento o da dove partire",{allen:2},"allen"],
+    ["Passo molte ore sulla sedia e mi muovo poco durante il giorno",{mov:2},"mov"],
+    ["Fatico a tenere regolarità e organizzazione a tavola",{alim:2},"alim"],
+    ["Dormo poco o accumulo stanchezza e stress",{rec:2},"rec"],
+    ["Faccio fatica a partire o a mantenere continuità nel tempo",{testa:2},"testa"]
+  ]}
+];
+
+var MAX_SCORE = {allen:0, mov:0, alim:0, rec:0, testa:0};
+Q.forEach(function(q){
+  if(q.meta === "goal" || q.meta === "history") return;
+  var localMax = {allen:0, mov:0, alim:0, rec:0, testa:0};
+  q.o.forEach(function(opt){
+    var w = opt[1] || {};
+    for(var k in w){
+      if(Object.prototype.hasOwnProperty.call(localMax, k) && w[k] > localMax[k]) localMax[k] = w[k];
+    }
+  });
+  for(var p in MAX_SCORE) MAX_SCORE[p] += localMax[p];
+});
+
+var R = {
+  allen:{
+    t:"Ti frena l'allenamento",
+    lead:"Ti impegni, ma senza una direzione precisa. E quando non sai se quello che fai funziona, la voglia cala in fretta.",
+    mirror:[
+      "Fai sempre gli stessi esercizi perché sono quelli che conosci.",
+      "Non sai se il carico è giusto, né quando aumentarlo.",
+      "Ti chiedi se tutta quella fatica serve a qualcosa, e non hai nessuno a cui chiederlo."
+    ],
+    promise:"In studio lavoriamo 1 a 1, in sedute da 90 minuti, su un programma costruito sul tuo corpo e sul tuo livello. Ogni seduta parte da quella prima: sai cosa fai, perché lo fai e quanto sei migliorato."
+  },
+  mov:{
+    t:"Ti frena il poco movimento",
+    lead:"Un'ora di allenamento non compensa dodici ore sulla sedia. Il corpo risponde a quello che fai durante tutta la giornata.",
+    mirror:[
+      "La giornata passa tra scrivania, auto e divano.",
+      "La sera hai poca energia, anche se non hai fatto niente di fisico.",
+      "Ti muovi a piedi solo quando non c'è alternativa."
+    ],
+    promise:"Non ti chiedo di stravolgere l'agenda. Guardiamo insieme la tua settimana reale, troviamo i punti in cui il movimento entra senza fatica e li colleghiamo al lavoro che facciamo in studio."
+  },
+  alim:{
+    t:"Ti frena l'alimentazione",
+    lead:"Cosa mangiare, in fondo, lo sai già. Quello che salta è la regolarità, appena la giornata si complica.",
+    mirror:[
+      "Salti un pasto e la sera mangi tutto quello che trovi.",
+      "Una settimana va tutto bene, quella dopo crolli e rimandi a lunedì.",
+      "Mangi abbastanza sano, ma vai a occhio e non sai se basta."
+    ],
+    promise:"Lavoriamo sulle abitudini alimentari, senza regole rigide né privazioni. Partiamo dai tuoi orari e da quello che ti piace mangiare, e costruiamo un'organizzazione che regge anche nelle settimane peggiori."
+  },
+  rec:{
+    t:"Ti frena il recupero",
+    lead:"Se dormi poco e vivi sotto pressione, tutto costa il doppio: allenarti, mangiare bene, tenere il ritmo.",
+    mirror:[
+      "Suona la sveglia e hai già la sensazione di partire in riserva.",
+      "La testa non stacca mai, nemmeno la sera.",
+      "Salti l'allenamento perché non ti restano le forze."
+    ],
+    promise:"In studio il carico si adatta a come arrivi quel giorno, non a una tabella fissa. Ogni seduta si chiude con 5 minuti di rilassamento guidato: staccare si impara, e ci lavoriamo insieme."
+  },
+  testa:{
+    t:"Ti frena la testa",
+    lead:"Cosa fare lo sai. Il difficile è partire, e restare in pista quando la settimana va storta.",
+    mirror:[
+      "Aspetti il momento giusto per iniziare, e il momento giusto non arriva.",
+      "Basta un imprevisto e hai la sensazione di aver già rovinato tutto.",
+      "Ricominci da zero ogni volta, con la stessa carica e lo stesso finale."
+    ],
+    promise:"Per questo in UnicaRotta allenamento e mental coaching vanno insieme. Mentre in studio lavoriamo sul fisico, lavoriamo anche su quello che ti ferma, con esercizi pratici e un diario tutto tuo."
+  }
+};
+
+var HIST = {
+  fermo:{wa:"Non si allena da oltre 1 anno", line:"Ripartire dopo tanto tempo spaventa: non sai da dove cominciare senza farti male o mollare dopo due settimane. Si riparte un passo alla volta."},
+  pausa:{wa:"Ultimo tentativo 6-12 mesi fa", line:"Ci hai già provato e qualcosa ti ha fermato. Quel qualcosa non è sparito: se non lo capiamo, ti ferma di nuovo."},
+  prova:{wa:"Ci sta provando ora, senza risultati", line:"Ti stai impegnando e i risultati non arrivano. È la situazione più frustrante, e quasi mai dipende dalla forza di volontà."},
+  stallo:{wa:"Si allena ma è in stallo", line:"Ti alleni con costanza e i progressi si sono fermati. Fare di più non serve: serve cambiare qualcosa."}
+};
+
+var GOAL = {
+  muscoli:{you:"mettere su muscolo e tono", wa:"mettere su muscolo e tono"},
+  grasso:{you:"perdere grasso e sgonfiarti", wa:"perdere grasso e sgonfiarsi"},
+  entrambi:{you:"ricomporre il corpo, con meno grasso e più muscolo", wa:"ricomporre il corpo (meno grasso, più muscolo)"},
+  salute:{you:"stare bene e avere meno dolori", wa:"stare bene e avere meno dolori"},
+  fiducia:{you:"ritrovare fiducia in te e nel tuo corpo", wa:"ritrovare fiducia in sé e nel proprio corpo"}
+};
+
+function $(id){ return document.getElementById(id); }
+
+var i = 0;
+var ans = [];
+var locked = false;
+
+function compass(svg, hit){
+  if(!svg) return;
+  var cx=200, cy=160, r=100, lr=124;
+  var pts = P.map(function(p){
+    var a = p.a * Math.PI / 180;
+    var x = cx + r * Math.cos(a);
+    var y = cy + r * Math.sin(a);
+    var lx = cx + lr * Math.cos(a);
+    var ly = cy + lr * Math.sin(a) + 5;
+    var anc = Math.abs(Math.cos(a)) < 0.2 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
+    var ty = p.a === -90 ? ly - 6 : ly;
+    return '<g class="pt' + (p.k === hit ? ' hit' : '') + '"><line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="var(--line)" stroke-width="1.5"/><circle cx="' + x + '" cy="' + y + '" r="9"/><text x="' + lx + '" y="' + ty + '" text-anchor="' + anc + '">' + p.n + '</text></g>';
+  }).join('');
+  svg.innerHTML = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r - 26) + '" fill="none" stroke="var(--line)" stroke-dasharray="2 6"/>' + pts + '<g class="needle" style="transform:rotate(' + (hit ? 0 : -35) + 'deg)"><path d="M' + cx + ' ' + (cy - 80) + ' L' + (cx + 11) + ' ' + cy + ' L' + cx + ' ' + (cy + 10) + ' L' + (cx - 11) + ' ' + cy + 'Z" fill="var(--gold)"/><path d="M' + cx + ' ' + (cy + 48) + ' L' + (cx + 9) + ' ' + cy + ' L' + (cx - 9) + ' ' + cy + 'Z" fill="var(--mute)" opacity=".5"/><circle cx="' + cx + '" cy="' + cy + '" r="7" fill="var(--ink)"/></g>';
+}
+
+function show(id){
+  var screens = document.querySelectorAll('.screen');
+  for(var s = 0; s < screens.length; s++) screens[s].classList.toggle('on', screens[s].id === id);
+  window.scrollTo(0, 0);
+}
+
+function hasAllAnswers(){
+  if(ans.length !== Q.length) return false;
+  for(var idx = 0; idx < Q.length; idx++){
+    var v = ans[idx];
+    if(typeof v !== "number" || v < 0 || v >= Q[idx].o.length) return false;
+  }
+  return true;
+}
+
+function renderQ(){
+  locked = false;
+  var q = Q[i];
+  $('prog').style.width = ((i / Q.length) * 100) + '%';
+  $('qn').textContent = 'Domanda ' + (i + 1) + ' di ' + Q.length;
+  $('qt').textContent = q.t;
+  $('qo').innerHTML = q.o.map(function(o, j){
+    var sel = ans[i] === j;
+    return '<button type="button" class="opt' + (sel ? ' sel' : '') + '" data-j="' + j + '" aria-pressed="' + sel + '">' + o[0] + '</button>';
+  }).join('');
+  $('back').style.visibility = i ? 'visible' : 'hidden';
+}
+
+$('qo').addEventListener('click', function(e){
+  if(locked) return;
+  var b = e.target.closest('.opt');
+  if(!b) return;
+  locked = true;
+  ans[i] = +b.dataset.j;
+  var opts = $('qo').querySelectorAll('.opt');
+  for(var k = 0; k < opts.length; k++){
+    var active = opts[k] === b;
+    opts[k].classList.toggle('sel', active);
+    opts[k].setAttribute('aria-pressed', active ? 'true' : 'false');
+  }
+  setTimeout(function(){
+    if(i < Q.length - 1){
+      i++;
+      renderQ();
+    } else {
+      locked = false;
+      $('warn').textContent = '';
+      show('s-name');
+    }
+  }, 200);
+});
+
+$('back').addEventListener('click', function(){
+  if(locked) return;
+  if(i > 0){ i--; renderQ(); } else { show('s-intro'); }
+});
+
+$('backName').addEventListener('click', function(){
+  i = Q.length - 1;
+  renderQ();
+  show('s-q');
+});
+
+$('start').addEventListener('click', function(){
+  i = 0; ans = []; locked = false;
+  $('warn').textContent = '';
+  renderQ();
+  show('s-q');
+});
+
+$('nome').addEventListener('keydown', function(e){ if(e.key === 'Enter') result(); });
+$('toRes').addEventListener('click', result);
+
+$('redo').addEventListener('click', function(){
+  i = 0; ans = []; locked = false;
+  $('rows').innerHTML = '';
+  $('tieNote').style.display = 'none';
+  $('warn').textContent = '';
+  show('s-intro');
+});
+
+function statusLabel(pVal, isTop, isTiedTop){
+  if(isTop) return {txt:"Priorità", cls:"top"};
+  if(isTiedTop) return {txt:"Stesso peso", cls:"top"};
+  if(pVal >= 40) return {txt:"Da curare", cls:"mid"};
+  return {txt:"Buona base", cls:""};
+}
+
+function result(){
+  if(!hasAllAnswers()){
+    $('warn').textContent = "Completa tutte le 9 domande prima di vedere il risultato.";
+    return;
+  }
+  $('warn').textContent = "";
+
+  var goal = Q[0].o[ans[0]][1];
+  var hist = Q[1].o[ans[1]][1];
+  var blockerOpt = Q[Q.length - 1].o[ans[Q.length - 1]];
+  var blockerKey = blockerOpt[2];
+  var blockerText = blockerOpt[0];
+
+  var sc = {allen:0, mov:0, alim:0, rec:0, testa:0};
+  for(var qIdx = 0; qIdx < Q.length; qIdx++){
+    var qObj = Q[qIdx];
+    if(qObj.meta === "goal" || qObj.meta === "history") continue;
+    var w = qObj.o[ans[qIdx]][1];
+    for(var pKey in w){
+      if(Object.prototype.hasOwnProperty.call(sc, pKey)) sc[pKey] += w[pKey];
+    }
+  }
+
+  var pct = {};
+  P.forEach(function(p){ pct[p.k] = MAX_SCORE[p.k] ? Math.round((sc[p.k] / MAX_SCORE[p.k]) * 100) : 0; });
+
+  var maxPct = Math.max.apply(null, P.map(function(p){ return pct[p.k]; }));
+  var tiedKeys = P.filter(function(p){ return pct[p.k] === maxPct; }).map(function(p){ return p.k; });
+
+  var top;
+  if(tiedKeys.length === 1){
+    top = tiedKeys[0];
+  } else if(tiedKeys.indexOf(blockerKey) !== -1){
+    top = blockerKey;
+  } else {
+    top = TIE_BREAK_ORDER.filter(function(k){ return tiedKeys.indexOf(k) !== -1; })[0];
+  }
+
+  var r = R[top];
+  var topObj = P.filter(function(p){ return p.k === top; })[0];
+  var name = $('nome').value.trim();
+
+  var others = P.filter(function(p){ return tiedKeys.indexOf(p.k) !== -1 && p.k !== top; }).map(function(p){ return p.n; });
+  if(others.length){
+    var verb = others.length > 1 ? " hanno" : " ha";
+    $('tieNote').textContent = "Nelle tue risposte anche " + others.join(" e ") + verb + " lo stesso peso. Spesso un blocco ne alimenta un altro: li guardiamo insieme.";
+    $('tieNote').style.display = 'block';
+  } else {
+    $('tieNote').style.display = 'none';
+  }
+
+  compass($('compass2'), top);
+  var needle = $('compass2').querySelector('.needle');
+  var ang = topObj.a + 90;
+  if(needle){
+    needle.style.transition = 'none';
+    needle.style.transform = 'rotate(-120deg)';
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        needle.style.transition = '';
+        needle.style.transform = 'rotate(' + ang + 'deg)';
+      });
+    });
+  }
+
+  $('rk').textContent = (name ? name + ', ecco' : 'Ecco') + ' cosa ti sta frenando';
+  $('rt').textContent = r.t;
+  $('rdLead').textContent = r.lead;
+  $('rHist').textContent = HIST[hist].line;
+
+  $('mirror').innerHTML = '';
+  r.mirror.forEach(function(line){
+    var li = document.createElement('li');
+    li.textContent = line;
+    $('mirror').appendChild(li);
+  });
+
+  var sorted = P.slice().sort(function(a, b){ return pct[b.k] - pct[a.k]; });
+  $('rows').innerHTML = sorted.map(function(p){
+    var st = statusLabel(pct[p.k], p.k === top, tiedKeys.indexOf(p.k) !== -1);
+    var barW = Math.max(pct[p.k], 10);
+    return '<div class="row ' + st.cls + '"><span>' + p.n + '</span><div class="t"><i style="width:0" data-w="' + barW + '"></i></div><span class="badge">' + st.txt + '</span></div>';
+  }).join('');
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      var bars = $('rows').querySelectorAll('i');
+      for(var bIdx = 0; bIdx < bars.length; bIdx++) bars[bIdx].style.width = bars[bIdx].dataset.w + '%';
+    });
+  });
+
+  $('bridge').innerHTML = '';
+  var h = document.createElement('h3');
+  h.textContent = 'Cosa facciamo insieme';
+  var p1 = document.createElement('p');
+  p1.textContent = r.promise;
+  var p2 = document.createElement('p');
+  p2.textContent = "Vuoi " + GOAL[goal].you + ". Finché questo punto resta bloccato, ogni sforzo rende la metà. Sbloccarlo è il primo lavoro che facciamo.";
+  $('bridge').appendChild(h);
+  $('bridge').appendChild(p1);
+  $('bridge').appendChild(p2);
+
+  var msgLines = [
+    "Ciao Davide" + (name ? ", sono " + name : "") + ". Ho fatto il test di UnicaRotta.",
+    "Obiettivo: " + GOAL[goal].wa + ".",
+    "Punto di partenza: " + HIST[hist].wa + ".",
+    "Ostacolo che sento: " + blockerText + ".",
+    "Risultato: " + topObj.n + (others.length ? " (stesso peso: " + others.join(", ") + ")" : "") + ".",
+    "Vorrei prenotare la consulenza gratuita di 30 minuti."
+  ];
+  $('wa').href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msgLines.join("\n"));
+  $('prog').style.width = '100%';
+  show('s-res');
+}
+
+compass($('compass'), null);
+})();
+</script>
+</body>
+</html>
